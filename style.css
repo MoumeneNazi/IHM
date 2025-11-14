@@ -1,0 +1,30 @@
+/*
+===========================================
+  Practical Work 02 — Styling Instructions
+===========================================
+👩‍🏫 Instructions for Students:
+- Use this file to style your pages.
+- Keep colors and fonts consistent.
+- Use CSS for layout, spacing, and buttons.
+- Add hover effects, rounded corners, etc.
+- Make sure it looks professional and readable.
+*/
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  padding: 40px;
+}
+
+h1 {
+  color: #0066cc;
+}
+
+ul {
+  line-height: 1.6;
+}
+
+p {
+  margin-bottom: 10px;
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Project Guide</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 30px;
+      line-height: 1.6;
+      background: #f7f9fc;
+      color: #333;
+    }
+    h1, h2 {
+      color: #2a4d69;
+    }
+    code {
+      background: #eef3f7;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.95em;
+    }
+    pre {
+      background: #eef3f7;
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .section {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+    ul {
+      margin-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌐 Practical Work 02 — Guide Page</h1>
+  <p>This guide helps you remember the most important HTML, CSS, and JavaScript elements you'll need to build your website project.</p>
+
+  <div class="section">
+    <h2>1️⃣ HTML — Structure of the Web Page</h2>
+    <p>HTML (HyperText Markup Language) builds the structure of your website.</p>
+
+    <ul>
+      <li><code>&lt;!DOCTYPE html&gt;</code> — declares the document type</li>
+      <li><code>&lt;html&gt;</code> — root of the HTML page</li>
+      <li><code>&lt;head&gt;</code> — contains meta information, title, links</li>
+      <li><code>&lt;body&gt;</code> — contains visible page content</li>
+    </ul>
+
+    <p>Common tags:</p>
+    <ul>
+      <li><code>&lt;h1&gt; ... &lt;/h1&gt;</code> → Titles</li>
+      <li><code>&lt;p&gt; ... &lt;/p&gt;</code> → Paragraphs</li>
+      <li><code>&lt;a href="page.html"&gt;</code> → Links</li>
+      <li><code>&lt;img src="image.jpg" alt="Description"&gt;</code> → Images</li>
+      <li><code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;button&gt;</code> → For login and registration</li>
+      <li><code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> → Containers for layout and styling</li>
+    </ul>
+
+    <pre>
+&lt;form&gt;
+  &lt;label&gt;Username:&lt;/label&gt;
+  &lt;input type="text" id="username" required&gt;
+  &lt;button type="submit"&gt;Login&lt;/button&gt;
+&lt;/form&gt;
+    </pre>
+  </div>
+
+  <div class="section">
+    <h2>2️⃣ CSS — Styling Your Website</h2>
+    <p>CSS (Cascading Style Sheets) defines how HTML elements look.</p>
+
+    <p>There are three ways to include CSS:</p>
+    <ul>
+      <li><strong>Inline:</strong> <code>&lt;p style="color:red;"&gt;Hello&lt;/p&gt;</code></li>
+      <li><strong>Internal:</strong> inside <code>&lt;style&gt;</code> tags in the HTML file</li>
+      <li><strong>External:</strong> link an external file <code>style.css</code> with:
+        <pre>&lt;link rel="stylesheet" href="style.css"&gt;</pre>
+      </li>
+    </ul>
+
+    <p>Example CSS:</p>
+    <pre>
+body {
+  background-color: #f0f0f0;
+  font-family: Arial, sans-serif;
+}
+button {
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+}
+button:hover {
+  background-color: #357ae8;
+}
+    </pre>
+  </div>
+
+  <div class="section">
+    <h2>3️⃣ JavaScript — Adding Interactivity</h2>
+    <p>JavaScript makes your web page dynamic and interactive.  
+       You can use it to validate login, switch pages, or modify content dynamically.</p>
+
+    <h3>How to Link JavaScript to HTML:</h3>
+    <ul>
+      <li><strong>External file (recommended):</strong>
+        <pre>&lt;script src="script.js"&gt;&lt;/script&gt;</pre>
+      </li>
+      <li><strong>Inline script:</strong>
+        <pre>
+&lt;script&gt;
+  alert("Hello from JavaScript!");
+&lt;/script&gt;
+        </pre>
+      </li>
+      <li>Always place your <code>&lt;script&gt;</code> tag before <code>&lt;/body&gt;</code> so it loads after the page content.</li>
+    </ul>
+
+    <h3>Example: Handling Button Click</h3>
+    <pre>
+&lt;button id="clickMe"&gt;Click Me&lt;/button&gt;
+
+&lt;script&gt;
+  document.getElementById("clickMe").addEventListener("click", function() {
+    alert("Button clicked!");
+  });
+&lt;/script&gt;
+    </pre>
+
+    <h3>Example: Linking Login Form Logic</h3>
+    <p>To handle login interactivity:</p>
+    <pre>
+&lt;form id="loginForm"&gt;
+  &lt;input type="text" id="username" placeholder="Username"&gt;
+  &lt;input type="password" id="password" placeholder="Password"&gt;
+  &lt;button type="submit"&gt;Login&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+    if (user === "admin" &amp;&amp; pass === "admin123") {
+      window.location.href = "admin.html";
+    } else {
+      window.location.href = "user.html";
+    }
+  });
+&lt;/script&gt;
+    </pre>
+  </div>
+
+  <div class="section">
+    <h2>4️⃣ Linking Pages Together</h2>
+    <p>Use links or buttons to navigate between your pages.</p>
+    <pre>
+&lt;a href="admin.html"&gt;Go to Admin Page&lt;/a&gt;
+&lt;a href="user.html"&gt;Go to User Page&lt;/a&gt;
+&lt;a href="guide.html"&gt;Open Guide&lt;/a&gt;
+    </pre>
+  </div>
+
+  <div class="section">
+    <h2>✅ Final Tips</h2>
+    <ul>
+      <li>Always test your links between pages.</li>
+      <li>Use consistent colors and fonts.</li>
+      <li>Organize your files: keep <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, and <code>guide.html</code> in the same folder.</li>
+      <li>When using a real database, the JavaScript will send login data to a PHP or Python file on the server.</li>
+    </ul>
+  </div>
+
+</body>
+</html>
